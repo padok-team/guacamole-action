@@ -19,8 +19,19 @@ jobs:
           # The base branch history is needed to compute the diff
           fetch-depth: 0
 
+      - name: Install Terragrunt
+        uses: autero1/action-terragrunt@v3.0.2
+        with:
+          terragrunt-version: 1.2.4
+
+      - name: Install Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.14.0
+          terraform_wrapper: false
+
       - name: Run guacamole
-        uses: padok-team/guacamole-action@v2
+        uses: padok-team/guacamole-action@v1.4.0
         with:
           check_type: ci
           # Pull requests opened from a fork get a read-only token: skip the comment for them
